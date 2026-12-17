@@ -8,8 +8,8 @@ import type { Condition, Data, Spring, Visit, Work } from "./types";
 // Records are kept in this browser (localStorage), as in the agriculture platform.
 // To move to PostGIS or ArcGIS services later, replace load() and the save effect.
 const KEY = "dhofar-springs-v6";
-/** Set to false to start from your own field visits only. Made-up readings are in data/sampleReadings.json. */
-export const DEMO_READINGS = true;
+/** Made-up readings (data/sampleReadings.json) show on your own computer. The website is built with them off, see .github/workflows/deploy.yml. */
+export const DEMO_READINGS = import.meta.env.VITE_DEMO_READINGS !== "off";
 export const baseData = (): Data => ({ springs: baseSprings as Spring[], visits: [], works: baseWorks as Work[] });
 
 export function isData(x: any): x is Data {

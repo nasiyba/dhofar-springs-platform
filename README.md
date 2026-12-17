@@ -25,8 +25,8 @@ The second word is the spring id in `src/data/springs.json`. Tiles go to `public
 Files go to `public/model3d`. The spring then gets a **View in 3D** button.
 
 ## Publish to GitHub Pages
-Push this folder to a repository, then run `npm run deploy`. In the repository settings, set Pages to the `gh-pages` branch.
-The build uses relative paths, so any repository name works. Everyone with the link can see the spring locations.
+In the repository settings, open Pages and set Source to GitHub Actions. Every push to `main` then builds and publishes the site.
+Everyone with the link can see it. The made-up demo readings are left out of the website.
 
 ## Where things are
 - `src/data/springs.json`: the 15 springs, one location each. Ain Umran in the file is now Ain Hamran; Ain Sarit and Ain Nar were removed
