@@ -10,8 +10,8 @@ import type { Condition, Data, Spring, Visit, Work } from "./types";
 const KEY = "dhofar-springs-v6";
 /** Made-up readings (data/sampleReadings.json). VITE_DEMO_READINGS=off removes them. */
 export const DEMO_READINGS = import.meta.env.VITE_DEMO_READINGS !== "off";
-/** Shows a small "Example data" label beside them. On for the public website, see .github/workflows/deploy.yml. */
-export const EXAMPLE_LABEL = DEMO_READINGS && import.meta.env.VITE_EXAMPLE_LABEL === "on";
+/** Public website with made-up readings: the sidebar footer says Demo. See .github/workflows/deploy.yml. */
+export const DEMO_SITE = DEMO_READINGS && import.meta.env.VITE_DEMO_SITE === "on";
 export const baseData = (): Data => ({ springs: baseSprings as Spring[], visits: [], works: baseWorks as Work[] });
 
 export function isData(x: any): x is Data {

@@ -26,11 +26,11 @@ Files go to `public/model3d`. The spring then gets a **View in 3D** button.
 
 ## Publish to GitHub Pages
 In the repository settings, open Pages and set Source to GitHub Actions. Every push to `main` then builds and publishes the site.
-Everyone with the link can see it. The made-up demo readings show there with a small "Example data" label.
+Everyone with the link can see it. The made-up demo readings show there, with "Demo" in the sidebar footer.
 
 ## Where things are
 - `src/data/springs.json`: the 15 springs, one location each. Ain Umran in the file is now Ain Hamran; Ain Sarit and Ain Nar were removed
-- `src/data/sampleReadings.json`: made-up monthly readings for five springs, for the demo. They carry an "Example data" label on the website only. Set `VITE_DEMO_READINGS: "off"` in `.github/workflows/deploy.yml` to remove them from the website
+- `src/data/sampleReadings.json`: made-up monthly readings for five springs, for the demo. The website says "Demo" in the sidebar footer. Set `VITE_DEMO_READINGS: "off"` in `.github/workflows/deploy.yml` to remove them from the website
 - `public/photos` and `src/data/photos.json`: spring photos, matched by spring id
 - `src/components/SpringMap.tsx`: imagery map (Esri World Imagery, no API key)
 - `src/lib/logic.ts`: condition colours and flow trend

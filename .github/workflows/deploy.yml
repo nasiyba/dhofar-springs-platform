@@ -26,8 +26,8 @@ jobs:
       - run: npm ci
       - run: npm run build
         env:
-          # The website is public, so the made-up readings carry a small "Example data" label.
-          VITE_EXAMPLE_LABEL: "on"
+          # The website is public, so the made-up readings are marked by "Demo" in the sidebar footer.
+          VITE_DEMO_SITE: "on"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

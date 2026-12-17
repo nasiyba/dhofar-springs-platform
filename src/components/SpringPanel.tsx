@@ -3,7 +3,6 @@ import { fmt, fmtDate, type Assessment } from "@/lib/logic";
 import { visitValues } from "@/lib/visitText";
 import { useStore } from "@/lib/store";
 import type { Ortho } from "@/lib/orthos";
-import { ExampleLabel } from "./ExampleLabel";
 import { FlowChart } from "./FlowChart";
 import { SpringPhotos } from "./SpringPhotos";
 
@@ -32,7 +31,7 @@ export function SpringPanel({ has3d, ortho, showOrtho, onToggleOrtho, item, onCl
         <div className="farm-panel-metrics">{metrics.map(([k, v]) => <div key={k}><div className="farm-panel-metric-label">{k}</div><div className="farm-panel-metric-value">{v}</div></div>)}</div>
         {s.note && <p className="panel-note">{s.note}</p>}
         <p className="panel-note"><b>{s.lat.toFixed(5)}, {s.lon.toFixed(5)}</b></p>
-        <h4>Flow {item.visits.some((v) => v.demo) && <ExampleLabel />}</h4><FlowChart visits={item.visits} height={130} />
+        <h4>Flow</h4><FlowChart visits={item.visits} height={130} />
         {logged.length > 0 && <><h4>Field visits</h4>{logged.slice(0, 5).map((v) => <p className="panel-note" key={v.id}><b>{fmtDate(v.date)}</b> {visitValues(v)}</p>)}</>}
         {works.length > 0 && <><h4>Works</h4>{works.map((w) => <p className="panel-note" key={w.id}><b>{w.status}</b> {w.title}</p>)}</>}
       </div>

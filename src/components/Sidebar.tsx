@@ -1,5 +1,6 @@
 import { NavLink } from "react-router-dom";
 import { ClipboardList, Droplet, HelpCircle, LayoutGrid, Wrench } from "lucide-react";
+import { DEMO_SITE } from "@/lib/store";
 
 const ITEMS = [
   { to: "/", label: "Dashboard", icon: LayoutGrid },
@@ -21,7 +22,7 @@ export function Sidebar() {
       </nav>
       <div className="sidebar-footer">
         <NavLink to="/help" className={cls}><HelpCircle size={16} strokeWidth={2} />Help</NavLink>
-        <div className="sidebar-credit">GISHUB.2026</div>
+        <div className="sidebar-credit">GISHUB.2026{DEMO_SITE && " · Demo"}</div>
       </div>
     </aside>
   );
