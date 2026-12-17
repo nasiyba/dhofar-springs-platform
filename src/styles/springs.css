@@ -1,0 +1,131 @@
+/* Additions for the springs platform. The other stylesheets are the agriculture
+   platform's own, with the greens shifted to blue. */
+button, input, select, textarea { font-family: var(--font-body); }
+:focus-visible { outline: 3px solid #1d6fc4; outline-offset: 2px; }
+.sidebar-brand-text { white-space: normal; line-height: 1.2; }
+.sidebar-brand-text span { font-size: 10px; color: var(--color-ink-soft); }
+.sidebar-link { color: #516985; font-size: 13px; }
+.sidebar-link.active { color: #14365f; }
+.sidebar-link.active svg { background: #1d4e89; }
+.sidebar-credit { font-size: 10px; color: var(--color-ink-soft); }
+.header-actions label.header-search { cursor: text; }
+.header-search input::placeholder { color: #6b8099; }
+.filter-select { color: #2b425c; }
+.kpi-hero-label, .kpi-hero-sub, .kpi-pill-label { font-size: 11px !important; color: #516985 !important; }
+.panel-title { font-size: 13px !important; color: #1f3c5e !important; }
+.header-title { color: #14365f; }
+.empty-state { color: #516985; }
+
+/* Imagery map */
+.hero-map-fill::after, .dashboard-stage .hero-map-wrap::after { background: linear-gradient(180deg, rgba(7, 30, 60, .62) 0, rgba(7, 30, 60, .22) 120px, transparent 260px) !important; pointer-events: none; }
+.dashboard-header-overlay .header-title { text-shadow: 0 2px 10px rgba(4, 20, 42, .7) !important; }
+.agri-map-container, .esri-view { background: #0d2c4d; }
+.agri-map-container .esri-view-surface::after { outline: none !important; }
+.agri-map-overlay { right: 390px; }
+.esri-ui-bottom-left .esri-scale-bar { background: rgba(255, 255, 255, .85) !important; padding: 4px 8px; }
+
+/* Right column: legend above spring information */
+.side-stack { position: absolute; z-index: 6; top: 82px; right: 18px; bottom: 30px; width: 340px; display: flex; flex-direction: column; gap: 12px; pointer-events: none; }
+.side-stack > .panel { pointer-events: auto; margin: 0; width: 100%; }
+.side-stack > .info-unified-panel { display: flex; flex-direction: column; min-height: 0; max-height: none; overflow: hidden; }
+.side-stack .panel-scroll-body { max-height: none !important; height: auto !important; overflow-y: auto; min-height: 0; }
+.legend-list { display: grid; grid-template-columns: 1fr 1fr; gap: 7px 12px; font-size: 12px; color: #2b425c; }
+.legend-list div { display: flex; align-items: center; gap: 7px; }
+.legend-list div:nth-child(5) { grid-column: 1 / -1; }
+.legend-list b { margin-left: auto; }
+.legend-list i { width: 14px; height: 14px; border-radius: 50%; border: 3px solid; box-shadow: 0 0 0 1px rgba(20, 54, 95, .25); flex: none; }
+.spring-title { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 20px; font-weight: 600; color: #14365f; margin: 2px 0 10px; }
+.farm-panel-metric-label { font-size: 11px !important; } .farm-panel-metric-value { font-size: 13px !important; }
+.info-section-kicker, .farm-panel-id { font-size: 12px !important; }
+.info-unified-panel h4 { font-size: 13px; font-weight: 600; margin: 14px 0 4px; }
+.panel-note { font-size: 12.5px; line-height: 1.5; margin: 10px 0 0; color: #2b425c; overflow-wrap: anywhere; }
+.chart-finding { font-size: 12.5px; font-weight: 600; margin: 4px 0 8px; color: #1f3c5e; } .chart-unit { font-size: 11px; color: #516985; margin: 2px 0 0; }
+
+/* Controls */
+.btn { border: 1px solid #9db9d8; background: #fff; color: #14365f; border-radius: 14px; padding: 9px 14px; font-size: 13px; font-weight: 600; cursor: pointer; }
+.btn:hover { background: #e6f1fc; } .btn:disabled { opacity: .5; cursor: default; }
+.btn--primary { background: #1d4e89; border-color: #1d4e89; color: #fff; } .btn--primary:hover { background: #163d6c; }
+.text-button { border: 0; background: none; color: #155a9f; text-decoration: underline; text-underline-offset: 3px; padding: 4px 0; font-size: inherit; cursor: pointer; }
+.panel-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.toast { position: fixed; z-index: 99; bottom: 34px; left: 50%; transform: translateX(-50%); background: #0f2b4c; color: #fff; padding: 12px 18px; border-radius: 16px; font-size: 14px; display: flex; gap: 14px; box-shadow: var(--shadow-panel); }
+.toast button { border: 0; background: none; color: #7fd6ff; font-weight: 700; cursor: pointer; font-size: 14px; }
+.modal { border: 0; border-radius: 24px; padding: 24px; width: min(560px, calc(100vw - 24px)); max-height: 92vh; color: var(--color-ink); box-shadow: 0 30px 80px rgba(7, 30, 60, .4); } .modal::backdrop { background: rgba(7, 26, 50, .55); }
+.modal h2 { font-size: 21px; margin-bottom: 14px; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 14px; } .form-grid .wide { grid-column: 1 / -1; }
+.form-grid > label { display: grid; gap: 4px; font-size: 12.5px; font-weight: 600; color: #2b425c; min-width: 0; }
+.form-grid input:not([type=checkbox]), .form-grid select { width: 100%; min-height: 40px; border: 1px solid #b9cde3; border-radius: 12px; padding: 8px 11px; font-size: 14px; background: #fff; color: var(--color-ink); }
+.form-grid fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; } .form-grid legend { font-size: 12.5px; font-weight: 600; margin-bottom: 5px; } .form-grid fieldset label { display: flex; gap: 6px; align-items: center; min-height: 28px; }
+.form-error { color: #a92c14; font-weight: 600; font-size: 13.5px; } .form-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+
+/* Pages */
+.page-intro p { font-size: 14px; } .page-intro-metric span { font-size: 12px; text-transform: none; letter-spacing: 0; color: #516985; }
+.data-table th { font-size: 11.5px !important; text-transform: none !important; letter-spacing: 0 !important; color: #2b425c !important; }
+.page-panel { margin-bottom: 16px; padding: 18px 20px !important; } .pill-select { margin: 4px 0 12px; }
+.board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: start; } .board--two { grid-template-columns: 1fr 1fr; align-items: stretch; } .board .panel { padding: 18px 20px; font-size: 13.5px; line-height: 1.5; } .board p { margin: 4px 0 10px; } .board article { border-top: 1px solid #d5e1ef; padding: 12px 0; } .board article > a { font-weight: 600; color: #155a9f; font-size: 14px; } .board article div { display: flex; gap: 14px; } .board input[type=file] { max-width: 100%; }
+
+/* Small screens: the sidebar becomes a top bar and the panels stack under the map */
+@media (max-width: 1180px) {
+  html, body, #root { height: auto; }
+  .app-shell { display: block; height: auto; min-height: 100vh; padding: 0; overflow: visible; }
+  .sidebar { border-radius: 0; padding: 10px 14px; border: 0; box-shadow: none; } .sidebar-brand { padding: 0 0 6px; margin: 0; } .sidebar-footer { display: none; }
+  .sidebar-nav { flex-direction: row; overflow-x: auto; } .sidebar-link { flex: none; padding: 5px 8px; }
+  .main-column { border-radius: 0; overflow: visible; display: block; } .content-area { padding: 8px 16px 28px; overflow: visible; } .header { padding: 16px 16px 6px; } .header-top-row { flex-wrap: wrap; }
+  .dashboard-stage, .dashboard-stage .hero-map-wrap { height: auto !important; min-height: 0 !important; overflow: visible !important; padding: 0 !important; border-radius: 0 !important; display: flex; flex-direction: column; }
+  .hero-map-fill { position: relative !important; inset: auto !important; height: 62vh !important; order: 2; } .hero-map-fill::after, .dashboard-stage .hero-map-wrap::after { display: none !important; }
+  .dashboard-header-overlay, .hero-overlay-top, .side-stack { position: static !important; width: auto !important; max-width: none !important; padding: 14px 16px !important; transform: none !important; }
+  .dashboard-header-overlay { order: 1; background: #1d4e89; } .dashboard-header-overlay .header { padding: 0; } .side-stack { order: 3; } .hero-overlay-top { order: 4; } .agri-map-overlay { right: 16px; }
+  .board, .board--two { grid-template-columns: minmax(0, 1fr); } .page-intro { flex-wrap: wrap; } .page-intro-metric { text-align: left; }
+}
+
+/* Map tools sit under the cards and clear of the scale bar */
+.agri-map-shell .esri-ui-top-left { top: 142px !important; transform: none !important; gap: 5px !important; }
+.agri-map-shell .esri-ui-bottom-left { left: 14px !important; bottom: 30px !important; }
+@media (max-width: 1180px) {
+  .agri-map-shell .esri-ui-top-left { top: 12px !important; left: 12px !important; }
+  .sidebar-brand-text { font-size: 15px !important; display: block !important; }
+}
+.agri-map-shell .esri-ui-bottom-left { left: 84px !important; }
+@media (max-height: 780px) and (min-width: 1181px) {
+  .agri-map-shell .esri-ui-top-left { top: 102px !important; gap: 3px !important; padding: 5px !important; }
+  .agri-map-shell .esri-ui-top-left .esri-widget--button, .agri-map-shell .esri-ui-top-left .esri-expand__toggle, .agri-map-shell .esri-ui-top-left calcite-button, .agri-map-shell .esri-ui-top-left calcite-action { height: 34px !important; min-height: 0 !important; }
+}
+
+/* Esri credit bar runs across the whole map */
+.agri-map-shell .esri-ui .esri-attribution { left: 0 !important; right: auto !important; width: calc(100% + var(--map-side, 0px)) !important; max-width: none !important; margin: 0 !important; border-radius: 0 !important; padding: 0 34px 0 12px !important; box-sizing: border-box; background: rgba(236, 243, 252, .96) !important; }
+
+/* Spring photos */
+.spring-photo { display: block; width: 100%; padding: 0; border: 0; border-radius: 16px; overflow: hidden; cursor: zoom-in; background: #c7d9ee; }
+.spring-photo img { display: block; width: 100%; height: 170px; object-fit: cover; }
+.spring-thumbs { display: flex; gap: 8px; margin-top: 8px; }
+.spring-thumbs button { width: 64px; height: 46px; padding: 0; border: 2px solid transparent; border-radius: 10px; overflow: hidden; cursor: pointer; background: none; }
+.spring-thumbs button[aria-pressed=true] { border-color: #1d6fc4; }
+.spring-thumbs img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.photo-dialog { border: 0; border-radius: 20px; padding: 12px; max-width: 92vw; max-height: 92vh; color: var(--color-ink); }
+.photo-dialog::backdrop { background: rgba(7, 26, 50, .75); }
+.photo-dialog img { display: block; max-width: 100%; max-height: 76vh; min-width: min(420px, 80vw); object-fit: contain; border-radius: 12px; }
+.photo-dialog div { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-top: 10px; font-size: 15px; }
+/* Esri hides anything outside the padded area, which cut the credit bar short */
+.agri-map-shell .esri-view .esri-ui { overflow: visible !important; }
+/* Keep the map full height whenever the side-by-side layout is used */
+@media (min-width: 1181px) { .dashboard-stage, .dashboard-stage .hero-map-wrap, .hero-map-fill, .hero-map-fill .agri-map-shell { height: 100% !important; max-height: none !important; } .hero-overlay-top { max-width: calc(100% - 420px); } }
+@media (min-width: 1181px) and (max-width: 1260px) { .kpi-row .kpi-pill-card:last-child { display: none; } }
+/* The full title stays on one line; the search box gives way if space is short */
+@media (min-width: 1181px) {
+  .dashboard-header-overlay .header-title { white-space: nowrap; flex: none; font-size: 25px !important; }
+  .dashboard-header-overlay .header-top-row { gap: 22px; }
+  .dashboard-header-overlay .header-actions { flex: 0 1 auto; min-width: 0; }
+  .dashboard-header-overlay .header-search { min-width: 0; flex: 0 1 246px; }
+  .dashboard-header-overlay .header-search input { min-width: 0; width: 100%; }
+}
+
+/* 3D model page */
+.model-stage { position: relative; height: 100%; min-height: 480px; overflow: hidden; background: linear-gradient(180deg, #0c2746 0%, #2c5d8f 48%, #a9c9e6 100%); border-radius: inherit; }
+.model-canvas { position: absolute; inset: 0; } .model-canvas canvas { display: block; touch-action: none; cursor: grab; } .model-canvas canvas:active { cursor: grabbing; } .model-canvas.is-cutting canvas { cursor: crosshair; }
+.model-title { position: absolute; top: 22px; left: 26px; display: flex; align-items: center; gap: 16px; color: #fff; pointer-events: none; } .model-title h1 { color: #fff; font-size: 25px; font-weight: 600; margin: 0; text-shadow: 0 2px 10px rgba(4, 20, 42, .6); } .model-title p { margin: 2px 0 0; font-size: 13px; color: #d5e6f7; } .model-title a { text-decoration: none; pointer-events: auto; display: inline-flex; align-items: center; gap: 6px; }
+.model-controls { position: absolute !important; top: 22px; right: 22px; width: 290px; max-height: calc(100% - 44px); overflow-y: auto; padding: 14px 18px !important; } .model-controls h4 { margin: 10px 0 0; font-size: 13px; font-weight: 600; color: #1f3c5e; } .model-controls h4:first-child { margin-top: 0; } .model-controls .btn { padding: 8px 12px; } .model-controls .panel-buttons { margin: 6px 0 4px; }
+.model-slider { font-size: 13px; margin: 8px 0; } .model-slider label { display: flex; justify-content: space-between; } .model-slider input { width: 100%; accent-color: #1d4e89; }
+.model-label { position: absolute; top: 0; left: 0; pointer-events: none; background: #fff; color: #14365f; font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 10px; white-space: nowrap; }
+.model-message, .model-hint { position: absolute; left: 50%; transform: translateX(-50%); background: #14365f; color: #fff; padding: 12px 18px; border-radius: 16px; font-size: 14px; max-width: 80%; } .model-message { top: 46%; } .model-hint { bottom: 26px; }
+.model-profile { position: absolute !important; left: 26px; bottom: 24px; width: min(620px, calc(100% - 370px)); padding: 14px 18px !important; } .model-profile .hd { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; } .model-profile i { display: inline-block; width: 14px; height: 4px; border-radius: 2px; vertical-align: 3px; margin: 0 5px 0 8px; } .model-profile .panel-note { margin-top: 4px; }
+@media (max-width: 1180px) { .model-stage { height: auto; min-height: 0; border-radius: 0; background: none; } .model-canvas { position: relative; height: 62vh; background: linear-gradient(180deg, #0c2746, #2c5d8f 48%, #a9c9e6); } .model-controls, .model-profile { position: static !important; width: auto; margin: 14px 16px; max-height: none; } .model-title { left: 16px; top: 14px; } .model-hint { bottom: auto; top: calc(62vh - 60px); } .model-message { top: 28vh; } }
+.view-3d { display: block; text-align: center; margin-top: 10px; background: #56c7fb; border-color: #56c7fb; color: #0b2442; } .view-3d:hover { background: #7ad5fd; }

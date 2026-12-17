@@ -1,0 +1,2278 @@
+/* --- KPI cards (floating glass pills, overlaid on the map hero) ---------- */
+
+.kpi-row {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.kpi-hero-card {
+  background: var(--color-olive-deep);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 22px;
+  padding: 14px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  min-width: 148px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+}
+
+.kpi-hero-label {
+  font-size: 10.5px;
+  color: rgba(232, 241, 251, 0.55);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.kpi-hero-value {
+  font-family: var(--font-display);
+  font-size: 34px;
+  line-height: 1.1;
+  color: var(--color-lime);
+}
+
+.kpi-hero-sub {
+  font-size: 10.5px;
+  color: rgba(232, 241, 251, 0.55);
+}
+
+.kpi-pill-card {
+  background: rgba(242, 248, 254, 0.96);
+  border-radius: 22px;
+  padding: 10px 16px 10px 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+}
+
+.kpi-pill-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--color-lime-soft);
+  color: var(--color-olive-deep);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.kpi-pill-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  line-height: 1.2;
+}
+
+.kpi-pill-value {
+  font-family: var(--font-display);
+  font-size: 17px;
+  color: var(--color-olive-deep);
+}
+
+.kpi-pill-unit {
+  font-size: 11px;
+  font-family: var(--font-body);
+  color: #44586f;
+}
+
+.kpi-pill-label {
+  font-size: 10.5px;
+  color: #546981;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.kpi-secondary-row {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+}
+
+.kpi-crop-card {
+  background: rgba(242, 248, 254, 0.96);
+  border-radius: 16px;
+  padding: 8px 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+}
+
+.kpi-crop-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.kpi-crop-name {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-olive-deep);
+}
+
+.kpi-crop-count {
+  font-size: 11px;
+  color: #546981;
+}
+
+.kpi-accent-button {
+  background: var(--color-lime);
+  color: var(--color-olive-deep);
+  border-radius: 16px;
+  padding: 8px 16px;
+  font-size: 12.5px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  text-decoration: none;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+}
+
+/* Plain glass KPI cards — still used by Statistics/Reports pages. */
+.kpi-card {
+  background: var(--color-glass);
+  backdrop-filter: var(--blur-glass);
+  -webkit-backdrop-filter: var(--blur-glass);
+  border: 1px solid var(--color-glass-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-panel);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.kpi-card-label {
+  font-size: 11.5px;
+  color: var(--color-ink-soft);
+  font-weight: 600;
+}
+
+.kpi-card-value {
+  font-family: var(--font-display);
+  font-size: 26px;
+  color: var(--color-lime);
+  line-height: 1;
+}
+
+.kpi-card-unit {
+  font-size: 12px;
+  color: var(--color-ink-soft);
+  font-weight: 500;
+}
+
+/* --- Dashboard layout: KPI + panels float over the map, like the ------- */
+/* --- reference image — with ArcGIS's own widgets relocated (see -------- */
+/* --- mapViewFactory.ts) and the popup docked bottom-left so nothing ---- */
+/* --- collides with the floating cards. ---------------------------------- */
+
+.hero-map-wrap {
+  position: relative;
+  height: calc(100vh - var(--header-height) - 24px);
+  margin: 4px 24px 20px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-panel);
+}
+
+.hero-map-wrap--tall {
+  height: calc(100vh - var(--header-height) - 40px);
+}
+
+.hero-map-fill {
+  position: absolute;
+  inset: 0;
+}
+.hero-map-fill .agri-map-shell {
+  height: 100%;
+  border-radius: var(--radius-lg);
+}
+
+/* Top-left floating zone: KPI row + secondary stat row. Kept clear of the
+   right ~340px (our panel) and bottom ~160px (ArcGIS's own widget stack,
+   now relocated to bottom-right/bottom-left) so nothing overlaps. */
+.hero-overlay-top {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  right: 360px;
+  z-index: 4;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.hero-overlay-top > * {
+  pointer-events: auto;
+}
+
+/* Right floating zone: constrained to the TOP portion only, so it never
+   reaches down into ArcGIS's own bottom-right widget cluster. */
+.hero-overlay-right {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  max-height: 60%;
+  width: 320px;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  overflow-y: auto;
+}
+
+@media (max-width: 1100px) {
+  .hero-map-wrap {
+    height: auto;
+  }
+  .hero-overlay-top,
+  .hero-overlay-right,
+  .hero-overlay-bottom {
+    position: static;
+    width: auto;
+    max-height: none;
+    margin-bottom: 16px;
+  }
+  .hero-map-fill {
+    position: relative;
+    height: 420px;
+  }
+}
+
+.hero-overlay-bottom {
+  position: absolute;
+  left: 20px;
+  right: 300px;
+  bottom: 20px;
+  max-height: 46%;
+  overflow-y: auto;
+  z-index: 4;
+}
+
+.charts-grid--compact {
+  margin-top: 0;
+  gap: 12px;
+}
+.charts-grid--compact .panel {
+  padding: 12px 14px;
+}
+.charts-grid--compact .panel-title {
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+
+.charts-section {
+  padding-top: 0;
+}
+
+/* --- Glass panel (used everywhere: side panels, chart cards, tables) ----- */
+
+.panel {
+  background: var(--color-glass);
+  backdrop-filter: var(--blur-glass);
+  -webkit-backdrop-filter: var(--blur-glass);
+  border: 1px solid var(--color-glass-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-panel);
+  padding: 16px 18px;
+}
+
+.panel-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--color-ink);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.charts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-top: 16px;
+}
+
+@media (max-width: 1300px) {
+  .charts-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.layer-toggle-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.layer-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--color-ink);
+}
+
+.toggle-switch {
+  position: relative;
+  width: 34px;
+  height: 19px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.15);
+  cursor: pointer;
+  transition: background 0.15s ease;
+  border: none;
+  flex-shrink: 0;
+}
+
+.toggle-switch.on {
+  background: var(--color-lime);
+}
+
+.toggle-switch-knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: white;
+  transition: transform 0.15s ease;
+}
+
+.toggle-switch.on .toggle-switch-knob {
+  transform: translateX(15px);
+  background: var(--color-olive-deep);
+}
+
+.farm-panel-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.farm-panel-id {
+  font-family: var(--font-display);
+  font-size: 19px;
+  color: var(--color-lime);
+}
+
+.farm-panel-close {
+  border: none;
+  background: transparent;
+  color: var(--color-ink-soft);
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.farm-panel-metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 14px;
+  margin-bottom: 14px;
+}
+
+.farm-panel-metric-label {
+  font-size: 11px;
+  color: var(--color-ink-soft);
+  font-weight: 600;
+}
+
+.farm-panel-metric-value {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin-top: 10px;
+}
+
+.chart-legend-item {
+  font-size: 11.5px;
+  color: var(--color-ink-soft);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.chart-legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+/* --- Data table ------------------------------------------------------------*/
+
+.data-table-wrap {
+  background: var(--color-glass);
+  backdrop-filter: var(--blur-glass);
+  -webkit-backdrop-filter: var(--blur-glass);
+  border: 1px solid var(--color-glass-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-panel);
+  overflow: hidden;
+}
+
+.data-table-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--color-glass-border);
+}
+
+.data-table-search {
+  min-width: 220px;
+}
+
+.data-table-count {
+  font-size: 12px;
+  color: var(--color-ink-soft);
+  margin-left: auto;
+}
+
+.data-table-export {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--color-glass-border);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--color-lime);
+  font-weight: 600;
+  font-size: 12.5px;
+  padding: 7px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.data-table-export:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.data-table-scroll {
+  overflow-x: auto;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.data-table th {
+  text-align: left;
+  padding: 10px 16px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--color-ink-soft);
+  background: rgba(255, 255, 255, 0.03);
+  white-space: nowrap;
+  user-select: none;
+}
+
+.data-table-sort-icon {
+  margin-left: 4px;
+  opacity: 0.5;
+  vertical-align: -2px;
+}
+
+.data-table td {
+  padding: 10px 16px;
+  border-top: 1px solid var(--color-glass-border);
+  color: var(--color-ink);
+  white-space: nowrap;
+}
+
+.data-table tr.clickable {
+  cursor: pointer;
+}
+
+.data-table tr.clickable:hover td {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.data-table .align-right {
+  text-align: right;
+}
+
+.data-table-empty {
+  text-align: center;
+  color: var(--color-ink-soft);
+  padding: 28px 16px !important;
+}
+
+.data-table-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 12px;
+  border-top: 1px solid var(--color-glass-border);
+  font-size: 12.5px;
+  color: var(--color-ink-soft);
+}
+
+.data-table-pagination button {
+  border: 1px solid var(--color-glass-border);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--color-ink);
+  border-radius: 6px;
+  padding: 5px 12px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.data-table-pagination button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.page-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.pill-select {
+  border: 1px solid var(--color-glass-border);
+  background: var(--color-glass);
+  color: var(--color-ink);
+  border-radius: 20px;
+  padding: 7px 12px;
+  font-size: 12.5px;
+}
+.pill-select option {
+  background: var(--color-olive-deep);
+  color: var(--color-ink);
+}
+
+.stat-summary-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+@media (max-width: 1300px) {
+  .stat-summary-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.print-only {
+  display: none;
+}
+
+@media print {
+  .sidebar,
+  .header-actions,
+  .filter-row,
+  .data-table-toolbar,
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block;
+  }
+  .content-area {
+    overflow: visible !important;
+    padding: 0 !important;
+  }
+  .app-shell {
+    display: block !important;
+    background: #ffffff !important;
+  }
+  body, .panel, .data-table, .kpi-card {
+    background: #ffffff !important;
+    color: #111111 !important;
+    backdrop-filter: none !important;
+    box-shadow: none !important;
+    border-color: #cccccc !important;
+  }
+  .kpi-card-value, h1, h2, h3 {
+    color: #111111 !important;
+  }
+}
+
+.map-page-content {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.map-page-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 16px;
+}
+
+@media (max-width: 1100px) {
+  .map-page-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.map-page-map {
+  min-height: 0;
+  height: 100%;
+}
+
+.empty-state {
+  color: var(--color-ink-soft);
+  font-size: 12.5px;
+  padding: 8px 0;
+}
+
+/* ===== Reference-inspired light agricultural dashboard ===== */
+.dashboard-stage {
+  height: 100%;
+  min-height: 0;
+  padding: 0;
+  background: #e1ebf6;
+}
+
+.hero-map-wrap {
+  position: relative;
+  height: 100%;
+  margin: 0;
+  border-radius: 0 28px 28px 0;
+  overflow: hidden;
+  box-shadow: none;
+  background: #4774a7;
+}
+.hero-map-fill { position:absolute; inset:0; }
+.hero-map-fill::after {
+  content:"";
+  pointer-events:none;
+  position:absolute; inset:0;
+  background: linear-gradient(90deg, rgba(23, 47, 74,.18) 0%, rgba(23, 47, 74,.04) 38%, rgba(23, 47, 74,.10) 100%);
+  z-index:1;
+}
+.hero-map-fill .agri-map-shell { height:100%; border-radius:0 28px 28px 0; }
+
+.dashboard-header-overlay {
+  position:absolute;
+  top:26px;
+  left:34px;
+  width:min(660px, 58%);
+  z-index:6;
+}
+.hero-status-chips {
+  position:absolute;
+  top:26px;
+  right:28px;
+  z-index:6;
+  display:flex;
+  gap:10px;
+}
+.status-chip {
+  min-width:126px;
+  background:rgba(240, 246, 252,.95);
+  border:1px solid rgba(255, 255, 255,.55);
+  box-shadow:0 10px 26px rgba(21, 41, 64,.15);
+  border-radius:18px;
+  padding:9px 12px;
+  display:flex;
+  align-items:center;
+  gap:9px;
+}
+.status-chip-icon {
+  width:28px; height:28px; border-radius:50%;
+  background:#dce6f1; display:grid; place-items:center;
+  color:#5d7693; font-size:16px;
+}
+.status-chip span:last-child { display:flex; flex-direction:column; gap:1px; min-width:0; }
+.status-chip small { font-size:8.5px; color:#7a8da2; }
+.status-chip strong { font-size:11.5px; color:#3e5166; font-weight:600; white-space:nowrap; max-width:110px; overflow:hidden; text-overflow:ellipsis; }
+
+.hero-overlay-top {
+  position:absolute;
+  top:122px;
+  left:34px;
+  right:auto;
+  z-index:5;
+  width:min(610px, 58%);
+  pointer-events:none;
+}
+.hero-overlay-top > * { pointer-events:auto; }
+.kpi-row { display:flex; align-items:stretch; gap:8px; flex-wrap:wrap; }
+.kpi-hero-card {
+  background:rgba(240, 246, 252,.97);
+  border:1px solid rgba(255, 255, 255,.6);
+  border-radius:18px;
+  padding:12px 18px;
+  min-width:170px;
+  box-shadow:0 11px 28px rgba(22, 42, 64,.16);
+  gap:1px;
+}
+.kpi-hero-label { color:#627993; font-size:9px; text-transform:none; letter-spacing:0; }
+.kpi-hero-value { color:#253241; font-size:38px; font-weight:400; letter-spacing:-.04em; }
+.kpi-hero-sub { color:#8798ac; font-size:9px; }
+.kpi-pill-card {
+  background:rgba(240, 246, 252,.97);
+  border:1px solid rgba(255, 255, 255,.6);
+  border-radius:16px;
+  padding:9px 12px 9px 9px;
+  gap:8px;
+  box-shadow:0 10px 24px rgba(22, 42, 64,.15);
+}
+.kpi-pill-icon { width:28px; height:28px; background:#dbe5f0; color:#576f8b; }
+.kpi-pill-value { font-size:15px; color:#283645; font-weight:500; }
+.kpi-pill-unit { color:#5d728a; }
+.kpi-pill-label { font-size:9px; color:#7e91a6; }
+.kpi-secondary-row { margin-top:8px; gap:7px; }
+.kpi-crop-card { border-radius:14px; background:rgba(240, 246, 252,.97); padding:7px 11px; box-shadow:0 9px 22px rgba(22, 42, 64,.14); }
+.kpi-crop-name { font-size:10px; }
+.kpi-crop-count { font-size:9px; }
+.kpi-accent-button { border-radius:14px; padding:7px 12px; font-size:10px; background:#56c7fb; color:#23364c; box-shadow:0 8px 20px rgba(22, 42, 64,.13); }
+
+.hero-overlay-right {
+  position:absolute;
+  top:114px;
+  right:28px;
+  width:260px;
+  max-height:48%;
+  z-index:5;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  overflow:auto;
+}
+.panel {
+  background:rgba(232, 241, 251,.94);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  border:1px solid rgba(255, 255, 255,.55);
+  border-radius:18px;
+  box-shadow:0 12px 30px rgba(22, 42, 64,.16);
+  padding:13px 15px;
+}
+.panel-title { color:#405368; font-size:10.5px; font-weight:600; margin-bottom:8px; }
+.layer-toggle-row { color:#45586d; font-size:10px; }
+.toggle-switch { background:#c6d3e1; width:30px; height:17px; }
+.toggle-switch.on { background:#56c7fb; }
+.toggle-switch-knob { width:13px; height:13px; }
+.toggle-switch.on .toggle-switch-knob { transform:translateX(13px); background:#425a75; }
+.farm-panel-id { color:#29384a; font-size:16px; }
+.farm-panel-close { color:#71859b; font-size:9px; }
+.farm-panel-metric-label { color:#8497ac; font-size:8px; }
+.farm-panel-metric-value { color:#39495b; font-size:11px; }
+
+.hero-overlay-bottom {
+  position:absolute;
+  left:34px;
+  right:28px;
+  bottom:24px;
+  max-height:none;
+  overflow:visible;
+  z-index:5;
+}
+.charts-grid--compact {
+  display:grid;
+  grid-template-columns: 1.05fr .95fr 1fr;
+  gap:10px;
+  margin:0;
+  align-items:end;
+}
+.charts-grid--compact .panel { padding:12px 14px 10px; min-height:150px; }
+.charts-grid--compact .panel:nth-child(2) { background:rgba(58, 88, 123,.92); color:white; }
+.charts-grid--compact .panel:nth-child(2) .panel-title { color:#e7f0fa; }
+.charts-grid--compact .panel:nth-child(2) .recharts-text { fill:#d1dfee !important; }
+.charts-grid--compact .panel-title { font-size:9px; margin-bottom:4px; }
+.charts-grid--compact .recharts-responsive-container { height:115px !important; }
+.chart-legend { margin-top:3px; gap:4px 9px; }
+.chart-legend-item { font-size:8px; color:#677c94; }
+.chart-legend-dot { width:6px; height:6px; }
+
+@media (max-width: 1200px) {
+  .hero-status-chips { display:none; }
+  .dashboard-header-overlay { width:70%; }
+  .hero-overlay-top { width:70%; }
+  .hero-overlay-right { width:230px; }
+  .charts-grid--compact { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
+@media (max-width: 900px) {
+  .app-shell { padding:0; grid-template-columns:72px 1fr; }
+  .sidebar-brand-text, .sidebar-link { font-size:0; }
+  .sidebar { border-radius:0; padding-inline:10px; }
+  .main-column, .hero-map-wrap { border-radius:0; }
+  .dashboard-header-overlay { left:18px; top:18px; width:calc(100% - 36px); }
+  .hero-overlay-top { left:18px; top:122px; width:calc(100% - 36px); }
+  .hero-overlay-right { display:none; }
+  .hero-overlay-bottom { left:18px; right:18px; bottom:18px; }
+  .charts-grid--compact { grid-template-columns:1fr 1fr; }
+  .charts-grid--compact .panel:nth-child(3) { display:none; }
+}
+
+/* Executive dashboard refinement */
+.dashboard-stage .hero-map-wrap {
+  height: calc(100vh - 36px);
+  margin-top: 0;
+}
+.dashboard-stage .hero-map-wrap::after {
+  content: "";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background: linear-gradient(180deg, rgba(32, 48, 66,.10) 0%, transparent 34%, transparent 100%);
+  z-index:2;
+}
+.dashboard-stage .hero-overlay-top,
+.dashboard-stage .hero-overlay-right,
+.dashboard-stage .dashboard-header-overlay,
+.dashboard-stage .hero-status-chips { z-index:5; }
+.hero-overlay-bottom { display:none; }
+
+/* Premium analytics treatment */
+.stat-summary-row {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:12px;
+  margin-bottom:18px;
+}
+.stat-summary-row .kpi-card {
+  min-height:112px;
+  justify-content:flex-end;
+  background:linear-gradient(145deg,#f2f7fd,#e1ebf7);
+  box-shadow:0 10px 26px rgba(38, 59, 82,.08);
+  border:1px solid rgba(38, 59, 82,.07);
+}
+.stat-summary-row .kpi-card-value { color:#355172; font-size:30px; }
+.analytics-panel {
+  min-height:460px;
+  background:rgba(242, 247, 253,.98);
+  border-color:rgba(38, 59, 82,.08);
+  box-shadow:0 14px 34px rgba(38, 59, 82,.09);
+}
+.analytics-panel .panel-title { font-size:15px; margin-bottom:18px; }
+@media (max-width: 1150px) { .stat-summary-row { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+
+
+/* Data quality — compact operational QC summary */
+.quality-strip {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:12px;
+  margin:0 0 16px;
+}
+.quality-card {
+  min-height:104px;
+  padding:16px 17px;
+  border-radius:18px;
+  border:1px solid rgba(40, 62, 88,.08);
+  background:linear-gradient(145deg,rgba(243, 248, 254,.98),rgba(227, 237, 249,.96));
+  box-shadow:0 10px 24px rgba(32, 52, 74,.07);
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+}
+.quality-card span { font-size:10px; color:#5e748d; font-weight:600; }
+.quality-card strong { margin-top:6px; font-size:26px; line-height:1; color:#2d445f; font-weight:500; letter-spacing:-.03em; }
+.quality-card small { margin-top:8px; color:#889aae; font-size:9px; }
+@media (max-width:1150px) { .quality-strip { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+
+
+/* --- Tree census refinements ------------------------------------------------ */
+.tree-census-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(280px, 0.85fr);
+  gap: 18px;
+  align-items: start;
+}
+.tree-type-panel {
+  padding-bottom: 18px;
+}
+.panel-title--with-icon {
+  margin-bottom: 14px;
+}
+.panel-title-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.panel-3d-icon {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  background: linear-gradient(145deg, #1274e4, #0e56a9 58%, #093b74);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255,.35), 0 10px 18px rgba(39, 89, 146,.28);
+}
+.panel-3d-icon-glow {
+  position: absolute;
+  inset: 3px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, rgba(255, 255, 255,.24), rgba(255, 255, 255,0));
+}
+.panel-3d-icon--trees svg { position: relative; z-index: 1; }
+.panel-3d-icon-sparkle {
+  position: absolute !important;
+  right: -2px;
+  top: -3px;
+  color: #ffe27a;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0,.12));
+}
+.tree-type-chart-body {
+  padding: 6px 4px 0;
+}
+.tree-type-legend {
+  margin-top: 12px;
+  gap: 10px 14px;
+}
+.chart-legend-item--soft {
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(233, 242, 252,.85);
+  border: 1px solid rgba(56, 80, 108,.08);
+}
+.tree-ranking-panel {
+  min-height: 320px;
+}
+.tree-ranking-list {
+  display: grid;
+  gap: 10px;
+}
+.tree-ranking-item {
+  display: grid;
+  grid-template-columns: 30px 1fr auto;
+  gap: 10px;
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgba(241, 247, 253,.88);
+  border: 1px solid rgba(56, 81, 109,.08);
+}
+.tree-ranking-index {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: #304a67;
+  background: #d9e7f7;
+}
+.tree-ranking-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: #26374b;
+}
+.tree-ranking-value {
+  font-size: 12px;
+  font-weight: 700;
+  color: #517195;
+}
+
+/* Settings and Help pages */
+.settings-grid,
+.help-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.settings-card,
+.help-card {
+  padding: 20px 22px;
+}
+.settings-card-head,
+.help-card-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.settings-card-head h3,
+.help-card-head h3 {
+  font-size: 18px;
+}
+.settings-card-icon,
+.help-card-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  background: linear-gradient(145deg, #4a6b90, #394e66);
+  box-shadow: 0 10px 18px rgba(51, 74, 100,.18);
+}
+.settings-list {
+  display: grid;
+  gap: 10px;
+}
+.settings-list-item,
+.help-card p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--color-ink-soft);
+}
+.settings-list-item {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(238, 245, 253,.88);
+  border: 1px solid rgba(56, 81, 109,.08);
+}
+
+@media (max-width: 1180px) {
+  .tree-census-grid,
+  .settings-grid,
+  .help-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --- Reference-inspired dashboard tools ----------------------------------- */
+.hero-tools-overlay {
+  position: absolute;
+  left: 28px;
+  bottom: 28px;
+  z-index: 6;
+  width: 245px;
+  max-height: 46%;
+  pointer-events: none;
+}
+.hero-tools-overlay > * { pointer-events: auto; }
+
+.census-tools {
+  position: relative;
+  background: rgba(241, 247, 253,.96);
+  border: 1px solid rgba(255, 255, 255,.64);
+  border-radius: 20px;
+  box-shadow: 0 16px 34px rgba(22, 42, 64,.18);
+  padding: 14px;
+  max-height: 100%;
+  overflow-y: auto;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+.census-tools--collapsed {
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  overflow: visible;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+.census-tools-collapse {
+  position: absolute;
+  right: -14px;
+  top: 18px;
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255,.7);
+  background: #435e7d;
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(22, 42, 64,.18);
+  z-index: 2;
+}
+.census-tools--collapsed .census-tools-collapse {
+  right: 0;
+  top: 0;
+}
+.census-tools-section {
+  padding: 11px 2px;
+  border-bottom: 1px solid rgba(51, 76, 104,.08);
+}
+.census-tools-section:last-child { border-bottom: 0; }
+.census-tools-heading {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 10.5px;
+  font-weight: 750;
+  color: #355172;
+  margin-bottom: 8px;
+}
+.census-location-block strong {
+  display: block;
+  font-size: 13px;
+  color: #233244;
+  margin-bottom: 6px;
+}
+.census-location-block span {
+  display: block;
+  font-size: 9.5px;
+  color: #7489a2;
+  line-height: 1.55;
+}
+.census-statistics-link {
+  margin: 10px 0 12px;
+  padding: 9px 11px;
+  border-radius: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-decoration: none;
+  background: #3c5a7c;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 700;
+}
+.census-count-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.census-count-grid > div {
+  background: rgba(255, 255, 255,.78);
+  border: 1px solid rgba(56, 82, 112,.08);
+  border-radius: 14px;
+  padding: 10px 8px;
+  text-align: center;
+}
+.census-count-grid strong {
+  display: block;
+  font-size: 19px;
+  line-height: 1;
+  color: #3a5676;
+  font-weight: 600;
+}
+.census-count-grid span {
+  display: block;
+  margin-top: 4px;
+  font-size: 8.5px;
+  color: #8899ad;
+}
+.tree-id-search {
+  display: grid;
+  grid-template-columns: 1fr 32px;
+  gap: 6px;
+}
+.tree-id-search input {
+  min-width: 0;
+  border: 1px solid #d2dfee;
+  background: #f5f9fe;
+  border-radius: 11px;
+  padding: 8px 9px;
+  outline: none;
+  font-size: 10px;
+  color: #32465d;
+}
+.tree-id-search button {
+  border: 0;
+  border-radius: 11px;
+  background: #56c7fb;
+  color: #334c69;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.geometry-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.geometry-chip-row button {
+  border: 1px solid #d2dfee;
+  background: #f3f8fe;
+  color: #5c728b;
+  border-radius: 999px;
+  padding: 6px 9px;
+  font-size: 9px;
+  cursor: pointer;
+}
+.geometry-chip-row button.active {
+  background: #bfdbfa;
+  border-color: #94c2f6;
+  color: #315073;
+  font-weight: 700;
+}
+.species-mini-list {
+  display: grid;
+  gap: 6px;
+}
+.species-mini-list > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 9.5px;
+  color: #5a6e85;
+}
+.species-mini-list strong { color: #364d68; font-size: 9.5px; }
+
+.tree-info-panel .tree-info-identity {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 0 14px;
+  padding: 10px;
+  border-radius: 14px;
+  background: rgba(241, 247, 253,.78);
+  border: 1px solid rgba(56, 81, 109,.08);
+}
+.tree-info-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  background: #d7e6f8;
+  color: #3b5c82;
+}
+.tree-info-identity div { display:flex; flex-direction:column; gap:2px; }
+.tree-info-identity strong { font-size:12px; color:#23364c; }
+.tree-info-identity span { font-size:9px; color:#788ca3; }
+.tree-location-row {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(51, 76, 104,.08);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 9px;
+  color: #71859c;
+}
+
+.farm-assistant-wrap {
+  position: absolute;
+  right: 82px;
+  bottom: 24px;
+  z-index: 8;
+}
+.farm-assistant-fab {
+  margin-left: auto;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255,.75);
+  background: #385a81;
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 12px 28px rgba(22, 42, 64,.24);
+}
+.farm-assistant-panel {
+  width: 290px;
+  margin-bottom: 10px;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #f2f7fd;
+  border: 1px solid rgba(54, 79, 108,.11);
+  box-shadow: 0 18px 42px rgba(22, 42, 64,.26);
+}
+.farm-assistant-header {
+  background: #385a81;
+  color: #ffffff;
+  padding: 11px 12px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  font-size: 11px;
+  font-weight: 700;
+}
+.farm-assistant-header span { display:flex; align-items:center; gap:7px; }
+.farm-assistant-header button { border:0; background:transparent; color:#ffffff; cursor:pointer; }
+.farm-assistant-body { padding: 12px; }
+.farm-assistant-body p {
+  margin: 0;
+  padding: 10px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid #d8e4f1;
+  font-size: 10.5px;
+  line-height: 1.55;
+  color: #495b70;
+}
+.farm-assistant-suggestions { margin-top:8px; font-size:8.5px; color:#8295aa; line-height:1.45; }
+.farm-assistant-input {
+  display: grid;
+  grid-template-columns: 1fr 34px;
+  gap: 7px;
+  padding: 0 12px 12px;
+}
+.farm-assistant-input input {
+  min-width:0;
+  border:1px solid #cddbec;
+  background:#ffffff;
+  border-radius:11px;
+  padding:8px 9px;
+  outline:none;
+  font-size:10px;
+}
+.farm-assistant-input button {
+  border:0;
+  border-radius:11px;
+  background:#56c7fb;
+  color:#334c69;
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+}
+
+@media (max-width: 1180px) {
+  .hero-tools-overlay { display: none; }
+  .farm-assistant-wrap { right: 22px; bottom: 22px; }
+}
+
+
+/* --- Tree-type 3D icons --------------------------------------------------- */
+.tree-type-icon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #ffffff, #e2edf9 68%, #cddef1);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255,.55), 0 8px 14px rgba(39, 67, 98,.14);
+  border: 1px solid rgba(62, 97, 138, 0.10);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.tree-type-icon__gloss {
+  position: absolute;
+  inset: 2px 2px auto 2px;
+  height: 45%;
+  border-radius: 999px 999px 14px 14px;
+  background: linear-gradient(180deg, rgba(255, 255, 255,.82), rgba(255, 255, 255,0));
+}
+.tree-type-icon__emoji {
+  position: relative;
+  z-index: 1;
+  font-size: 72%;
+  line-height: 1;
+  transform: translateY(1px);
+  filter: saturate(1.12);
+}
+.tree-type-icon--green { background: linear-gradient(180deg, #f7fafe, #e2effd 65%, #c3daf4); }
+.tree-type-icon--lime { background: linear-gradient(180deg, #f3f8fe, #d4e6fb 65%, #bcd9fa); }
+.tree-type-icon--yellow { background: linear-gradient(180deg, #fffcef, #fff3c7 65%, #fae5ad); }
+.tree-type-icon--orange { background: linear-gradient(180deg, #fff6ef, #ffe0bf 65%, #f8cd9b); }
+.tree-type-icon--red { background: linear-gradient(180deg, #fff1f1, #ffd2d2 65%, #f0b5b5); }
+.tree-type-icon--purple { background: linear-gradient(180deg, #faf4ff, #ead8f8 65%, #dac1ef); }
+.tree-type-icon--olive { background: linear-gradient(180deg, #f1f7fe, #d3e5f9 65%, #bcd4f0); }
+.tree-type-icon--gray { background: linear-gradient(180deg, #fafafa, #ededed 65%, #dcdcdc); }
+
+.chart-legend-item--tree,
+.table-tree-type,
+.species-mini-item-label,
+.tree-ranking-name,
+.farm-panel-metric-value--with-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.tree-ranking-name { font-size: 13px; }
+.chart-legend-item--tree { gap: 7px; }
+.table-tree-type { font-size: 12px; font-weight: 600; color: #344961; }
+.species-mini-item-label { min-width: 0; }
+.species-mini-item-label span:last-child,
+.table-tree-type span:last-child,
+.tree-ranking-name span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tree-legend-panel {
+  max-height: 320px;
+  overflow: hidden;
+}
+.tree-legend-list {
+  display: grid;
+  gap: 8px;
+  max-height: 250px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+.tree-legend-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 0;
+  border-bottom: 1px solid rgba(56, 81, 109,.08);
+}
+.tree-legend-row:last-child { border-bottom: 0; }
+.tree-legend-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+.tree-legend-label span {
+  font-size: 11px;
+  font-weight: 600;
+  color: #35485e;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tree-legend-row strong {
+  font-size: 11px;
+  color: #697d93;
+  font-weight: 700;
+}
+
+
+/* Tree visuals styled like mini 3D map sprites */
+.tree-type-visual {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.tree-type-visual img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 3px rgba(34, 56, 82,.18));
+}
+
+
+/* Census-tools side panel removed: map is now the primary workspace. */
+.hero-tools-overlay { display: none !important; }
+
+
+/* Right-side dashboard panels are separate fixed zones: no shared scrollbar. */
+.hero-overlay-right { display: none !important; }
+.hero-layers-panel,
+.hero-legend-panel,
+.hero-info-panel {
+  position: absolute;
+  right: 26px;
+  width: 278px;
+  z-index: 6;
+}
+.hero-layers-panel { top: 104px; }
+.hero-legend-panel { top: 278px; }
+.hero-info-panel { bottom: 28px; }
+.hero-layers-panel .panel,
+.hero-legend-panel .panel,
+.hero-info-panel .panel {
+  margin: 0;
+}
+.hero-info-panel .panel {
+  max-height: 245px;
+  overflow: hidden;
+}
+.hero-info-panel .chart-legend {
+  max-height: 88px;
+  overflow-y: auto;
+  padding-right: 3px;
+}
+
+.tree-legend-panel {
+  max-height: none !important;
+  overflow: visible !important;
+}
+.tree-legend-panel-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.tree-legend-panel-title small {
+  color: #798da4;
+  font-size: 8.5px;
+  font-weight: 600;
+}
+.tree-legend-section + .tree-legend-section { margin-top: 9px; }
+.tree-legend-section-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+  color: #677c95;
+  font-size: 8.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+}
+.legend-geometry-swatch { display:inline-block; flex:0 0 auto; }
+.legend-geometry-swatch--point { width:8px; height:8px; border-radius:50%; background:#346195; box-shadow:0 1px 3px rgba(0, 0, 0,.15); }
+.legend-geometry-swatch--polygon { width:11px; height:8px; border-radius:2px; background:rgba(48, 98, 156,.25); border:1px solid #30629c; }
+.tree-legend-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:5px 7px;
+}
+.tree-legend-card {
+  min-width:0;
+  display:flex;
+  align-items:center;
+  gap:5px;
+  padding:4px 5px;
+  border-radius:9px;
+  background:rgba(255, 255, 255,.45);
+  border:1px solid rgba(54, 79, 108,.06);
+}
+.tree-legend-card-text { min-width:0; display:flex; flex-direction:column; gap:1px; }
+.tree-legend-card-text span { font-size:8.5px; color:#4b5f75; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.tree-legend-card-text strong { font-size:8px; color:#7a8da2; font-weight:700; }
+
+@media (max-height: 760px) {
+  .hero-layers-panel { top: 96px; }
+  .hero-legend-panel { top: 255px; }
+  .hero-info-panel { bottom: 20px; }
+  .tree-legend-card { padding:3px 4px; }
+}
+@media (max-width: 1180px) {
+  .hero-layers-panel, .hero-legend-panel, .hero-info-panel { display:none; }
+}
+
+
+/* Keep separated right panels fully visible without scrolling between them. */
+.hero-info-panel .panel { max-height: none !important; overflow: visible !important; }
+.hero-info-panel .chart-legend { max-height: none !important; overflow: visible !important; }
+
+
+/* --- Dashboard right rail refinement -------------------------------------- */
+.hero-layers-panel,
+.hero-legend-panel,
+.hero-info-panel {
+  width: 340px !important;
+  right: 24px !important;
+}
+.hero-layers-panel { top: 86px !important; }
+.hero-legend-panel {
+  top: 244px !important;
+  bottom: 236px !important;
+}
+.hero-info-panel { bottom: 24px !important; }
+.hero-legend-panel .panel {
+  height: 100%;
+  overflow: hidden !important;
+}
+.tree-legend-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 5px !important;
+}
+.tree-legend-card {
+  min-height: 38px;
+  padding: 4px !important;
+}
+.tree-legend-card-text span { font-size: 7.8px !important; }
+.tree-legend-card-text strong { font-size: 7.5px !important; }
+.tree-area-legend-symbol {
+  width: 28px;
+  height: 22px;
+  border: 2px solid #30629c;
+  background: transparent;
+  border-radius: 4px;
+  flex: 0 0 auto;
+  box-shadow: 0 2px 5px rgba(41, 62, 85,.10);
+}
+.legend-geometry-swatch--polygon {
+  background: transparent !important;
+  border-width: 1.5px !important;
+}
+.farm-assistant-wrap {
+  transition: none !important;
+  will-change: transform;
+}
+.farm-assistant-fab--draggable {
+  touch-action: none;
+  cursor: grab;
+}
+.farm-assistant-fab--draggable:active { cursor: grabbing; }
+
+@media (max-height: 760px) {
+  .hero-layers-panel { top: 76px !important; }
+  .hero-legend-panel { top: 226px !important; bottom: 218px !important; }
+  .hero-info-panel { bottom: 18px !important; }
+}
+
+/* --- Right-side panel layout: compact width, full legend space ------------ */
+.hero-layers-panel,
+.hero-legend-panel,
+.hero-info-panel {
+  width: 250px !important;
+  right: 22px !important;
+}
+.hero-layers-panel {
+  top: 62px !important;
+}
+.hero-legend-panel {
+  top: 255px !important;
+  bottom: 265px !important;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.hero-info-panel {
+  bottom: 20px !important;
+}
+.hero-info-panel .panel {
+  max-height: 225px !important;
+}
+.tree-legend-panel {
+  max-height: none !important;
+  overflow: visible !important;
+}
+.tree-legend-grid {
+  gap: 4px 6px !important;
+}
+.tree-legend-card {
+  padding: 3px 4px !important;
+}
+.tree-legend-card-text span { font-size: 8px !important; }
+.tree-legend-card-text strong { font-size: 7.5px !important; }
+
+.layer-export-kml {
+  width: 100%;
+  margin-top: 10px;
+  border: 1px solid rgba(43, 74, 110, .14);
+  border-radius: 12px;
+  background: #e2edf9;
+  color: #364f6c;
+  padding: 8px 10px;
+  font-size: 9.5px;
+  font-weight: 750;
+  cursor: pointer;
+}
+.layer-export-kml:hover { background: #d4e4f6; }
+
+/* Add-data editor shown inside the map toolbar */
+.agri-add-data-widget {
+  width: 210px;
+  padding: 12px;
+  background: #eef5fd;
+  color: #2b3f56;
+}
+.agri-add-data-title {
+  font-size: 11px;
+  font-weight: 800;
+  margin-bottom: 9px;
+}
+.agri-add-data-widget button {
+  width: 100%;
+  display: block;
+  margin: 7px 0;
+  padding: 9px 10px;
+  border: 1px solid #cadbee;
+  border-radius: 10px;
+  background: white;
+  color: #2d445f;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: left;
+}
+.agri-add-data-widget button:hover { background: #e0edfb; }
+.agri-add-data-widget small {
+  display: block;
+  margin-top: 9px;
+  color: #748aa3;
+  font-size: 8.5px;
+  line-height: 1.45;
+}
+
+@media (max-height: 760px) {
+  .hero-layers-panel { top: 50px !important; }
+  .hero-legend-panel { top: 235px !important; bottom: 235px !important; }
+  .hero-info-panel { bottom: 15px !important; }
+}
+
+
+/* Area analysis panel shown after drawing a selection polygon */
+.area-analysis-panel {
+  max-height: 390px !important;
+  overflow-y: auto !important;
+  padding: 14px 15px 16px !important;
+}
+.area-analysis-title {
+  color: #735019 !important;
+}
+.area-analysis-kpis {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 4px 0 10px;
+}
+.area-analysis-kpi {
+  border-radius: 13px;
+  padding: 10px 8px;
+  text-align: center;
+  background: rgba(255, 255, 255,.76);
+  border: 1px solid rgba(56, 82, 112,.08);
+}
+.area-analysis-kpi strong {
+  display: block;
+  font-size: 18px;
+  line-height: 1;
+  font-weight: 650;
+}
+.area-analysis-kpi span {
+  display: block;
+  margin-top: 5px;
+  font-size: 8.5px;
+  color: #7b8ea3;
+}
+.area-analysis-kpi--area { border-color: rgba(225, 167, 54,.38); }
+.area-analysis-kpi--area strong { color: #bb6d10; }
+.area-analysis-kpi--trees { border-color: rgba(18, 110, 216,.28); }
+.area-analysis-kpi--trees strong { color: #0c4a91; }
+.area-analysis-summary {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 12px;
+  margin: 0 0 10px;
+  padding: 9px 0;
+  border-top: 1px solid rgba(55, 78, 105,.08);
+  border-bottom: 1px solid rgba(55, 78, 105,.08);
+}
+.area-analysis-summary div { display:flex; justify-content:space-between; gap:8px; }
+.area-analysis-summary span { font-size: 8.5px; color:#788ca3; }
+.area-analysis-summary strong { font-size: 9.5px; color:#3a4d62; }
+.area-analysis-section-title {
+  margin: 9px 0 6px;
+  font-size: 9px;
+  font-weight: 800;
+  color: #415974;
+}
+.area-analysis-species-list {
+  display: grid;
+  gap: 5px;
+}
+.area-analysis-species-row {
+  display: grid;
+  grid-template-columns: 28px minmax(0,1fr) auto auto;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 7px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255,.72);
+  border: 1px solid rgba(55, 78, 105,.06);
+}
+.area-analysis-species-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 9px;
+  color:#3c4f65;
+}
+.area-analysis-species-row strong { font-size:9px; color:#355172; }
+.area-analysis-species-row small { font-size:8px; color:#8899ad; }
+.area-analysis-geometry {
+  display:flex;
+  gap:7px;
+  flex-wrap:wrap;
+}
+.area-analysis-geometry span {
+  padding: 5px 8px;
+  border-radius: 999px;
+  background:#eef5fd;
+  border:1px solid #d5e1ee;
+  font-size:8.5px;
+  color:#586c83;
+}
+.area-analysis-export-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:6px;
+}
+.area-analysis-export-grid button {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  border:0;
+  border-radius:10px;
+  padding:7px 5px;
+  background:#3c5a7c;
+  color:#ffffff;
+  font-size:8.5px;
+  cursor:pointer;
+}
+
+/* Professional scroll controls for legend + unified farm/area panel */
+.panel-with-scroll-controls { position:relative; overflow:hidden !important; }
+.panel-scroll-body {
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  scrollbar-width:thin;
+  scrollbar-color:#94adc9 transparent;
+  padding-right:7px;
+  scroll-behavior:smooth;
+}
+.panel-scroll-body::-webkit-scrollbar { width:5px; }
+.panel-scroll-body::-webkit-scrollbar-track { background:transparent; }
+.panel-scroll-body::-webkit-scrollbar-thumb { background:#9fb5ce; border-radius:999px; }
+.panel-scroll-controls {
+  position:absolute;
+  right:5px;
+  top:50%;
+  transform:translateY(-50%);
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  padding:4px;
+  border-radius:999px;
+  background:rgba(240, 246, 252,.90);
+  border:1px solid rgba(48, 76, 109,.10);
+  box-shadow:0 8px 20px rgba(27, 47, 69,.12);
+  backdrop-filter:blur(10px);
+  z-index:4;
+}
+.panel-scroll-controls button {
+  width:24px;
+  height:24px;
+  border:0;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:#ffffff;
+  color:#415b79;
+  cursor:pointer;
+  box-shadow:0 2px 6px rgba(32, 52, 74,.08);
+}
+.panel-scroll-controls button:hover { background:#c2dcfa; color:#264262; }
+.tree-legend-panel .panel-scroll-body { height:calc(100% - 34px); max-height:100%; }
+.info-unified-panel .panel-scroll-body { max-height:300px; }
+.hero-info-panel .info-unified-panel { max-height:330px !important; }
+.area-analysis-panel { max-height:330px !important; overflow:hidden !important; }
+.info-section-kicker {
+  margin:0 0 2px;
+  font-size:8px;
+  font-weight:800;
+  letter-spacing:.10em;
+  text-transform:uppercase;
+  color:#788ca3;
+}
+.info-section-title {
+  margin:0 0 10px;
+  font-size:15px;
+  font-weight:650;
+  color:#2b3f56;
+}
+
+/* Avoid nested scrollbars: scrolling happens inside each panel body. */
+.hero-legend-panel { overflow:hidden !important; }
+.hero-info-panel { overflow:visible !important; }
+
+
+/* Use the thin native scrollbar only; no floating up/down arrow control. */
+.panel-scroll-controls { display:none !important; }
+.panel-with-scroll-controls { overflow:hidden !important; }
+.panel-scroll-body { padding-right:8px; }
+
+/* Hatched tree-area legend symbols match the polygon renderer. */
+.tree-area-legend-symbol {
+  background-color: rgba(255, 255, 255,.58) !important;
+  background-size: 9px 9px;
+}
+.legend-geometry-swatch--polygon {
+  background-image: repeating-linear-gradient(135deg, #4473a9 0 1.5px, transparent 1.5px 5px) !important;
+  background-color: rgba(255, 255, 255,.45) !important;
+}
+
+
+/* Final panel width + pinned assistant */
+.hero-layers-panel,
+.hero-legend-panel,
+.hero-info-panel {
+  width: 300px !important;
+  right: 20px !important;
+}
+.farm-assistant-wrap {
+  right: 24px !important;
+  bottom: 24px !important;
+  transform: none !important;
+  transition: none !important;
+}
+.farm-assistant-fab { cursor: pointer !important; touch-action: auto !important; }
+
+
+/* --- Final right-panel spacing / width refinement ------------------------- */
+.hero-layers-panel,
+.hero-legend-panel,
+.hero-info-panel {
+  width: 340px !important;
+  right: 18px !important;
+}
+.hero-layers-panel {
+  top: 34px !important;
+}
+.hero-legend-panel {
+  top: 222px !important;
+  bottom: 352px !important;
+  overflow: hidden !important;
+}
+.hero-info-panel {
+  bottom: 18px !important;
+  overflow: visible !important;
+}
+.hero-info-panel .panel,
+.hero-info-panel .info-unified-panel {
+  max-height: 318px !important;
+}
+.tree-legend-panel {
+  height: 100% !important;
+  max-height: 100% !important;
+}
+.tree-legend-panel .panel-scroll-body {
+  height: calc(100% - 34px) !important;
+  max-height: 100% !important;
+}
+
+@media (max-height: 820px) {
+  .hero-layers-panel { top: 24px !important; }
+  .hero-legend-panel { top: 210px !important; bottom: 320px !important; }
+  .hero-info-panel .panel,
+  .hero-info-panel .info-unified-panel { max-height: 285px !important; }
+}
+
+/* Updated census source schema */
+.data-schema-card { margin-bottom: 16px; padding: 18px; }
+.data-schema-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+.data-schema-item { padding:12px; border-radius:14px; background:rgba(241, 247, 253,.9); border:1px solid rgba(56, 81, 109,.08); min-width:0; }
+.data-schema-item > div { display:flex; align-items:baseline; justify-content:space-between; gap:8px; }
+.data-schema-item strong { font-size:12px; color:#2d4055; }
+.data-schema-item span { font-size:9px; color:#7c90a7; }
+.data-schema-item b { display:block; margin:7px 0 5px; font-size:18px; color:#3c5a7c; }
+.data-schema-item small { display:block; font-size:8.5px; line-height:1.45; color:#768aa2; overflow:hidden; text-overflow:ellipsis; }
+.layer-toggle-list--scrollable { max-height: 260px; overflow-y:auto; padding-right:3px; }
+.layer-toggle-row.is-disabled { opacity:.42; }
+.layer-toggle-row button:disabled { cursor:not-allowed; }
+@media (max-width:1200px) { .data-schema-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+
+
+/* More room between legend and Farm / Area Information. */
+.hero-legend-panel {
+  top: 142px !important;
+  bottom: 360px !important;
+}
+.hero-info-panel { bottom: 16px !important; }
+.hero-info-panel .panel,
+.hero-info-panel .info-unified-panel { max-height: 330px !important; }
+
+/* Operational map-feature legend */
+.legend-geometry-swatch--map {
+  width: 12px; height: 8px; border-radius: 2px; border: 1px solid #577393;
+  background: repeating-linear-gradient(135deg,#577393 0 1px,transparent 1px 4px);
+}
+.operational-legend-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; }
+.operational-legend-item {
+  display:flex; align-items:center; gap:7px; min-width:0; padding:5px 6px; border-radius:9px;
+  background:rgba(255, 255, 255,.42); border:1px solid rgba(54, 79, 108,.06);
+}
+.operational-legend-item > span:last-child { font-size:8px; color:#4b5f75; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.operational-legend-symbol { --legend-color:#4a6788; width:27px; height:19px; flex:0 0 auto; border-radius:4px; }
+.operational-legend-symbol--polygon {
+  border:2px solid var(--legend-color);
+  background:repeating-linear-gradient(135deg,var(--legend-color) 0 2px,transparent 2px 6px);
+  opacity:.85;
+}
+.operational-legend-symbol--line {
+  height:4px; border-radius:999px; background:var(--legend-color); margin-top:7px; margin-bottom:7px;
+}
+.operational-legend-symbol--point {
+  width:14px; height:14px; border-radius:50%; background:var(--legend-color); border:2px solid white; box-shadow:0 0 0 1px var(--legend-color); margin-left:5px; margin-right:8px;
+}
+.operational-feature-identity {
+  margin:10px 0 12px; padding:10px 12px; border-radius:13px; background:rgba(241, 247, 253,.82); border:1px solid rgba(56, 81, 109,.08);
+}
+.operational-feature-identity strong { display:block; font-size:13px; color:#23364c; }
+.operational-feature-identity span { display:block; margin-top:2px; font-size:9px; color:#788ca3; }
+.operational-feature-metrics { max-height:220px; overflow:auto; padding-right:4px; }
+
+/* Agricultural fields: clearer census/cartographic treatment */
+.operational-legend-item:has(span:last-child:nth-child(2)) { min-width: 0; }
+.agricultural-field-info-panel .agricultural-field-identity {
+  background: rgba(226, 239, 253, .88);
+}
+
+
+/* Vegetation health classification */
+.health-badge {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:54px;
+  padding:4px 9px;
+  border-radius:999px;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.01em;
+  border:1px solid transparent;
+}
+.health-badge--good { color:#0c4b92; background:#d6e8fc; border-color:#b0d2f9; }
+.health-badge--fair { color:#8a6a18; background:#fff4cf; border-color:#ead98e; }
+.health-badge--poor { color:#a5463f; background:#fae1de; border-color:#efc0ba; }
+.health-badge--unknown { color:#697d93; background:#e6edf4; border-color:#d0ddeb; }
+
+
+/* Place the assistant immediately to the left of the right-side info panel. */
+.farm-assistant-wrap {
+  right: 372px !important;
+  bottom: 18px !important;
+}
+@media (max-width: 1180px) {
+  .farm-assistant-wrap { right: 22px !important; bottom: 22px !important; }
+}
+
+/* Always show every vegetation type in the selected-farm summary. */
+.farm-type-breakdown-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 12px;
+  margin-top: 4px;
+  padding: 0 2px 4px;
+}
+.farm-type-breakdown-item {
+  display: grid;
+  grid-template-columns: 9px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  font-size: 11px;
+  color: #596f88;
+}
+.farm-type-breakdown-swatch {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.farm-type-breakdown-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.farm-type-breakdown-item strong {
+  font-size: 10.5px;
+  color: #394e65;
+}
+
+/* ===== CURRENT PROJECT: unified right-panel + farm chart fix ===== */
+.hero-legend-panel {
+  position: absolute !important;
+  top: 78px !important;
+  right: 18px !important;
+  bottom: auto !important;
+  width: 350px !important;
+  max-width: 350px !important;
+  height: 310px !important;
+  min-height: 310px !important;
+  max-height: 310px !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+}
+.hero-legend-panel > *,
+.hero-legend-panel .panel,
+.hero-legend-panel .tree-legend-panel {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  max-height: 100% !important;
+  box-sizing: border-box !important;
+}
+.hero-legend-panel .panel-scroll-body {
+  height: calc(100% - 34px) !important;
+  max-height: none !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+}
+
+.hero-info-panel {
+  position: absolute !important;
+  top: 402px !important;
+  right: 18px !important;
+  bottom: 14px !important;
+  width: 350px !important;
+  max-width: 350px !important;
+  height: auto !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+}
+.hero-info-panel > *,
+.hero-info-panel .panel,
+.hero-info-panel .info-unified-panel {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+}
+.hero-info-panel .panel-scroll-body {
+  height: calc(100% - 46px) !important;
+  max-height: none !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  padding-right: 8px !important;
+  padding-bottom: 18px !important;
+  box-sizing: border-box !important;
+}
+
+.hero-info-panel .farm-chart-block {
+  width: 100% !important;
+  margin-top: 8px !important;
+  padding-bottom: 6px !important;
+}
+.hero-info-panel .farm-type-chart-scroll {
+  width: 100% !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  padding-bottom: 2px !important;
+}
+.hero-info-panel .farm-type-chart-inner {
+  margin: 0 auto !important;
+}
+.hero-info-panel .recharts-tooltip-cursor { display: none !important; }
+
+/* Keep the labels/counts visible below the chart. */
+.farm-type-breakdown-list {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 7px 12px !important;
+  margin-top: 4px !important;
+  padding: 0 2px 8px !important;
+}
+
+@media (max-height: 850px) {
+  .hero-legend-panel {
+    top: 70px !important;
+    height: 285px !important;
+    min-height: 285px !important;
+    max-height: 285px !important;
+  }
+  .hero-info-panel {
+    top: 368px !important;
+    bottom: 10px !important;
+  }
+}
+
+
+/* ===== 2026-10-07 compact info panel + B12 legend cleanup ===== */
+/* Farm/Area info should be content-sized and pinned to the lower-right.
+   It grows only until the available maximum, then scrolls internally. */
+.hero-info-panel {
+  top: auto !important;
+  bottom: 14px !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: calc(100% - 408px) !important;
+  overflow: visible !important;
+}
+.hero-info-panel > *,
+.hero-info-panel .panel,
+.hero-info-panel .info-unified-panel {
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: 100% !important;
+  overflow: hidden !important;
+}
+.hero-info-panel .panel-scroll-body {
+  height: auto !important;
+  max-height: 345px !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  padding-bottom: 10px !important;
+}
+/* The duplicate dot/name/count list under the farm chart is intentionally removed. */
+.farm-type-breakdown-list { display: none !important; }
+
+@media (max-height: 850px) {
+  .hero-info-panel {
+    top: auto !important;
+    bottom: 10px !important;
+    max-height: calc(100% - 365px) !important;
+  }
+  .hero-info-panel .panel-scroll-body { max-height: 300px !important; }
+}
+
+
+/* ===== INFO DIRECTLY UNDER LEGEND - AUTO HEIGHT ===== */
+
+.hero-legend-panel {
+  position: absolute !important;
+  top: 82px !important;
+  right: 18px !important;
+  bottom: auto !important;
+  width: 350px !important;
+  height: 370px !important;
+  min-height: 370px !important;
+  max-height: 370px !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+}
+
+.hero-info-panel {
+  position: absolute !important;
+  top: 464px !important;
+  right: 18px !important;
+  bottom: auto !important;
+  left: auto !important;
+  width: 350px !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: calc(100% - 482px) !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  margin: 0 !important;
+  transform: none !important;
+  box-sizing: border-box !important;
+}
+
+.hero-info-panel > *,
+.hero-info-panel .panel,
+.hero-info-panel .info-unified-panel,
+.hero-info-panel .farm-info-panel,
+.hero-info-panel .area-analysis-panel,
+.hero-info-panel .tree-info-panel,
+.hero-info-panel .operational-feature-info-panel {
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow: visible !important;
+  box-sizing: border-box !important;
+}
+
+.hero-info-panel {
+  scrollbar-width: thin !important;
+  scrollbar-color: rgba(66, 94, 125, .42) transparent !important;
+}
+.hero-info-panel::-webkit-scrollbar { width: 6px !important; }
+.hero-info-panel::-webkit-scrollbar-thumb {
+  background: rgba(66, 94, 125, .42) !important;
+  border-radius: 999px !important;
+}
+
+@media (max-height: 850px) {
+  .hero-legend-panel {
+    top: 76px !important;
+    height: 315px !important;
+    min-height: 315px !important;
+    max-height: 315px !important;
+  }
+
+  .hero-info-panel {
+    top: 403px !important;
+    max-height: calc(100% - 417px) !important;
+  }
+}
