@@ -26,8 +26,8 @@ jobs:
       - run: npm ci
       - run: npm run build
         env:
-          # The made-up readings are for demos on your own computer only.
-          VITE_DEMO_READINGS: "off"
+          # The website is public, so the made-up readings carry a small "Example data" label.
+          VITE_EXAMPLE_LABEL: "on"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

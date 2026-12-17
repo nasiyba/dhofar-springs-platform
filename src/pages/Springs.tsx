@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { DataTable, type DataTableColumn } from "@/components/DataTable";
 import { Header, matches, NO_FILTERS } from "@/components/Header";
 import { fmt } from "@/lib/logic";
-import { useStore } from "@/lib/store";
+import { EXAMPLE_LABEL, useStore } from "@/lib/store";
 
 export function Springs() {
   const { data, assessments } = useStore();
@@ -18,7 +18,7 @@ export function Springs() {
     { key: "ref", label: "ID" }, { key: "nameEn", label: "Spring" }, { key: "nameAr", label: "Arabic name" }, { key: "wilayat", label: "Wilayat" },
     { key: "elev", label: "Elevation (m)", align: "right", render: (r) => (r.elev === null ? "–" : fmt(r.elev)) },
     { key: "lat", label: "Latitude", align: "right", render: (r) => r.lat.toFixed(5) }, { key: "lon", label: "Longitude", align: "right", render: (r) => r.lon.toFixed(5) },
-    { key: "condition", label: "Condition" },
+    { key: "condition", label: EXAMPLE_LABEL ? "Condition (example data)" : "Condition" },
   ];
   return (
     <>

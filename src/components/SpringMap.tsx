@@ -39,7 +39,7 @@ interface Props { orthos: Record<string, Ortho>; showOrtho: boolean; items: Asse
 export function SpringMap({ orthos, showOrtho, items, selectedId, onSelect }: Props) {
   const box = useRef<HTMLDivElement>(null);
   const ref = useRef<{ view: MapView; drone: GroupLayer; labels: FeatureLayer; pins: GraphicsLayer; marks: GraphicsLayer } | null>(null);
-  const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
+  const [status, setStatus] = useState<"loading" | "ready" | "error" | "nogl">("loading");
   const [imageryFailed, setImageryFailed] = useState(false);
   // Map events read the latest props through this ref, so the map is built once.
   const live = useRef({ onSelect }); live.current = { onSelect };
@@ -68,7 +68,7 @@ export function SpringMap({ orthos, showOrtho, items, selectedId, onSelect }: Pr
     });
     ref.current = { view, drone, labels, pins, marks };
     let dead = false;
-    view.when(() => !dead && setStatus("ready"), () => !dead && setStatus("error"));
+    view.when(() => !dead && setStatus("ready"), (err: unknown) => { if (dead) return; console.error("The map could not start", err); setStatus(document.createElement("canvas").getContext("webgl2") ? "error" : "nogl"); });
     (basemap.baseLayers.getItemAt(0) as TileLayer).load().catch(() => !dead && setImageryFailed(true));
     view.on("click", async (e) => {
       const hit = await view.hitTest(e, { include: [pins] });
@@ -139,7 +139,8 @@ export function SpringMap({ orthos, showOrtho, items, selectedId, onSelect }: Pr
     <div className="agri-map-shell">
       <div ref={box} className="agri-map-container" />
       {status === "loading" && <div className="agri-map-overlay"><div className="agri-map-spinner" /><p>Loading map…</p></div>}
-      {status === "error" && <div className="agri-map-overlay agri-map-overlay--error"><p>The map could not start. Check that this browser supports WebGL2.</p></div>}
+      {status === "error" && <div className="agri-map-overlay agri-map-overlay--error"><p>Some map files did not load. Check the internet connection, then try again.</p><button className="btn btn--primary" onClick={() => window.location.reload()}>Reload</button></div>}
+      {status === "nogl" && <div className="agri-map-overlay agri-map-overlay--error"><p>The map needs graphics acceleration. Turn it on in the browser settings under System, then restart the browser.</p></div>}
       {status === "ready" && imageryFailed && <div className="agri-map-overlay agri-map-overlay--error"><p>Satellite imagery could not load. Check the internet connection.</p></div>}
     </div>
   );
